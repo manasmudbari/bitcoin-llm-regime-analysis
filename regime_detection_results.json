@@ -1,0 +1,132 @@
+{
+  "experiment": "Regime Change Detection \u2014 Week 5",
+  "ground_truth_transitions": 6,
+  "test_points_per_transition": 4,
+  "total_llm_tests": 24,
+  "detection_window_days": 45,
+  "llm_performance": {
+    "detection_rate_at_transition": 0.5,
+    "false_positive_rate": 0.0,
+    "confirmation_rate": 0.4167,
+    "overall_accuracy": 0.4583,
+    "avg_detection_lag_days": null,
+    "n_detected_at_transition": 3,
+    "n_transitions_tested": 6,
+    "avg_lag_days_when_detected": null
+  },
+  "statistical_baselines": {
+    "pelt": {
+      "detection_rate": 0.3333,
+      "avg_lag_days": 24.0
+    },
+    "cusum": {
+      "detection_rate": 0.8333,
+      "avg_lag_days": 9.8
+    },
+    "bollinger": {
+      "detection_rate": 0.1667,
+      "avg_lag_days": 44.0
+    }
+  },
+  "comparison": {
+    "llm_detected": 3,
+    "pelt_detected": 2,
+    "cusum_detected": 5,
+    "boll_detected": 1,
+    "llm_only": 2,
+    "pelt_only": 1,
+    "both_llm_and_pelt": 1,
+    "neither": 2
+  },
+  "per_transition": [
+    {
+      "transition": "Crypto Winter",
+      "transition_date": "2018-02-01",
+      "trigger": "Market crash after ATH, regulatory FUD, ICO collapse",
+      "llm_detected": false,
+      "llm_lag_days": null,
+      "pelt_detected": false,
+      "pelt_lag_days": NaN,
+      "cusum_detected": true,
+      "cusum_lag_days": 0.0,
+      "boll_detected": false,
+      "boll_lag_days": NaN
+    },
+    {
+      "transition": "Institutional Accumulation",
+      "transition_date": "2019-04-01",
+      "trigger": "Slow recovery, Bakkt announcement, Grayscale accumulation",
+      "llm_detected": false,
+      "llm_lag_days": null,
+      "pelt_detected": true,
+      "pelt_lag_days": 39.0,
+      "cusum_detected": true,
+      "cusum_lag_days": 42.0,
+      "boll_detected": false,
+      "boll_lag_days": NaN
+    },
+    {
+      "transition": "COVID Liquidity Era",
+      "transition_date": "2020-03-01",
+      "trigger": "COVID crash (-50% in one day), followed by massive QE recovery",
+      "llm_detected": true,
+      "llm_lag_days": null,
+      "pelt_detected": true,
+      "pelt_lag_days": 9.0,
+      "cusum_detected": true,
+      "cusum_lag_days": 11.0,
+      "boll_detected": false,
+      "boll_lag_days": NaN
+    },
+    {
+      "transition": "El Salvador and Mature Market",
+      "transition_date": "2021-05-01",
+      "trigger": "China mining ban, institutional maturity, nation-state adoption",
+      "llm_detected": true,
+      "llm_lag_days": null,
+      "pelt_detected": false,
+      "pelt_lag_days": NaN,
+      "cusum_detected": true,
+      "cusum_lag_days": 18.0,
+      "boll_detected": false,
+      "boll_lag_days": NaN
+    },
+    {
+      "transition": "Macro Bear Market",
+      "transition_date": "2021-12-01",
+      "trigger": "Fed tightening cycle begins, risk-off sentiment",
+      "llm_detected": false,
+      "llm_lag_days": null,
+      "pelt_detected": false,
+      "pelt_lag_days": NaN,
+      "cusum_detected": false,
+      "cusum_lag_days": NaN,
+      "boll_detected": false,
+      "boll_lag_days": NaN
+    },
+    {
+      "transition": "ETF Anticipation and Approval",
+      "transition_date": "2022-12-01",
+      "trigger": "FTX collapse + capitulation bottom, BlackRock ETF filing",
+      "llm_detected": true,
+      "llm_lag_days": null,
+      "pelt_detected": false,
+      "pelt_lag_days": NaN,
+      "cusum_detected": true,
+      "cusum_lag_days": -22.0,
+      "boll_detected": true,
+      "boll_lag_days": 44.0
+    }
+  ],
+  "qualitative_findings": [
+    "LLM provides interpretable bullet-point evidence for each detection",
+    "Statistical methods (PELT/CUSUM) are faster and cheaper but produce no explanations",
+    "LLM detection informed by news events \u2014 advantage over pure price-based methods",
+    "Regime detection is the primary paper contribution over raw price prediction"
+  ],
+  "cost": {
+    "model": "gpt-4o-mini",
+    "total_api_calls": 24,
+    "estimated_cost_usd": 0.01
+  }
+}

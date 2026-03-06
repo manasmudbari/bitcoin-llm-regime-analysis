@@ -1,0 +1,69 @@
+\section{Introduction}
+\label{sec:intro}
+
+Machine learning models deployed in non-stationary environments face a
+fundamental challenge: the distribution of the data they were trained on shifts
+over time, a phenomenon known as \emph{concept drift}~\citep{widmer1996learning,
+gama2014survey}.
+In financial markets, this manifests as structural regime changes — transitions
+between qualitatively distinct market states driven by macroeconomic shifts,
+regulatory events, or changes in participant composition.
+A model trained during a low-volatility accumulation phase will systematically
+fail once the market enters a liquidity-driven bull run.
+
+Traditional approaches to concept drift either retrain models periodically
+(expensive, reactive) or use statistical changepoint detection to trigger
+retraining~\citep{adams2007bayesian,killick2012optimal}.
+These methods can \emph{detect} that something has changed, but cannot
+\emph{explain} what changed or \emph{characterise} the new regime in human-readable terms.
+This explanatory gap is particularly costly in high-stakes settings — an asset
+manager needs to know not just that the model's assumptions have been violated,
+but \emph{why}.
+
+\paragraph{Hypothesis.}
+We investigate whether large language models (LLMs), trained on vast corpora
+including financial news and market commentary, can serve as
+\emph{meta-reasoners} about concept drift in time series.
+Specifically, we ask: can an LLM equipped with structured \emph{adaptive memory}
+— context about the current and historical market regimes — detect regime
+transitions, explain their causes, and improve prediction accuracy compared to
+memory-free baselines?
+
+\paragraph{Case study: Bitcoin.}
+Bitcoin provides an ideal testbed for this investigation.
+Its seven-year history (2017--2024) encompasses six clearly identifiable regime
+transitions driven by diverse causes: retail speculation, regulatory crackdowns,
+macroeconomic shocks, institutional adoption, and sovereign-level events.
+The asset is actively traded, has abundant news coverage, and exhibits dramatic
+regime-dependent behaviour, making regime detection both challenging and
+consequential.
+
+\paragraph{Contributions.}
+This paper makes the following contributions:
+
+\begin{enumerate}
+  \item We introduce an \textbf{adaptive memory architecture} for LLM-based
+    time series analysis, comprising four distinct memory types:
+    regime-context injection, news-weighted memory, cosine
+    similarity--based historical matching, and rolling self-feedback.
+
+  \item We present \textbf{BitcoinRegimeBench}, a benchmark dataset of
+    hourly Bitcoin OHLCV data (2017--2024) with seven manually labeled
+    market regimes and 50 annotated news events, released openly for
+    community use.
+
+  \item We conduct a \textbf{comprehensive empirical evaluation} comparing
+    LSTM, four LLM memory variants, and three statistical changepoint
+    methods on both price prediction and regime detection tasks.
+
+  \item We provide a \textbf{statistical robustness analysis} using
+    multi-seed experiments (seeds: 42, 7, 2025) and bootstrap confidence
+    intervals to honestly characterise effect sizes and statistical power.
+\end{enumerate}
+
+\paragraph{Paper organisation.}
+Section~\ref{sec:methodology} describes the dataset, regime definitions,
+and experimental design.
+Section~\ref{sec:results} presents quantitative and qualitative results.
+Section~\ref{sec:discussion} discusses implications, limitations, and
+directions for future work.

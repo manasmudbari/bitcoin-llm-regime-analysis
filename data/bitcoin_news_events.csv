@@ -1,0 +1,159 @@
+date,headline,category
+2017-01-03,Bitcoin price crosses $1000 for first time since 2013,market
+2017-01-05,Bitcoin breaks $1000 for the first time since the 2013 bull run reigniting retail interest,market
+2017-03-10,SEC rejects Winklevoss Bitcoin ETF application,regulatory
+2017-04-01,Japan's amended Payment Services Act takes effect legally recognizing Bitcoin as a payment method,regulatory
+2017-05-23,Bitcoin surpasses $2000 for first time,market
+2017-05-25,New York Agreement signed — SegWit2x scaling compromise,protocol
+2017-06-12,Bitcoin reaches then-all-time-high of ~$3000 doubling in value within two months,market
+2017-07-16,Bitcoin price crashes ~30% amid peak uncertainty over SegWit2x scaling debate,market
+2017-07-21,SegWit (BIP 141) locks in after reaching 95% miner signaling threshold ending the multi-year scaling war,protocol
+2017-08-01,Bitcoin Cash hard fork creates BCH from BTC,protocol
+2017-08-24,SegWit activates on Bitcoin mainnet at block 481824 — first major protocol upgrade in Bitcoin history,protocol
+2017-09-04,China bans ICOs calling them illegal fundraising,regulatory
+2017-09-15,China orders shutdown of all domestic cryptocurrency exchanges,regulatory
+2017-09-29,South Korea announces ban on all ICOs following China's earlier crackdown,regulatory
+2017-10-12,Bitcoin Gold hard fork splits off from Bitcoin,protocol
+2017-10-31,CME Group announces plans to launch Bitcoin futures contracts lending institutional legitimacy,market
+2017-11-08,SegWit2x hard fork cancelled after community opposition,protocol
+2017-11-28,Bitcoin surpasses $10000 for the first time triggering front-page global news coverage and retail FOMO,market
+2017-12-10,CBOE launches first regulated Bitcoin futures contracts,regulatory
+2017-12-11,CME Group launches Bitcoin futures,regulatory
+2017-12-17,Bitcoin reaches all-time high of ~$20000,market
+2018-01-08,Bitcoin crashes below $8000 as South Korea and China regulatory fears peak,market
+2018-01-16,Bitcoin crashes below $10000 as crypto winter begins,market
+2018-01-23,Stripe announces discontinuation of Bitcoin payment support citing high fees and slow confirmation times,adoption
+2018-01-26,Coincheck exchange hacked for $530M in NEM tokens,exchange
+2018-01-30,Facebook bans all cryptocurrency and ICO advertisements across its platform and Instagram,regulatory
+2018-02-05,Bitcoin falls to $6000 — bear market deepens,market
+2018-03-14,Google bans all cryptocurrency and ICO advertising,regulatory
+2018-03-15,Lightning Labs releases lnd 0.4-beta — first production-ready Lightning Network implementation on Bitcoin mainnet,protocol
+2018-03-27,Twitter bans cryptocurrency advertising joining Facebook and Google in a coordinated ad ban wave,regulatory
+2018-04-10,US Senate Banking Committee holds its first-ever dedicated hearing on cryptocurrency and blockchain,regulatory
+2018-06-10,South Korean exchange Coinrail hacked for ~$40M in tokens triggering a broad crypto market sell-off,exchange
+2018-06-19,Bithumb exchange hacked for ~$30M; Bitcoin falls below $6000 to 6-month lows,exchange
+2018-07-26,SEC rejects nine Bitcoin ETF applications,regulatory
+2018-08-22,SEC rejects nine Bitcoin ETF proposals from ProShares Direxion and GraniteShares in a single day,regulatory
+2018-09-20,Goldman Sachs abandons plans for Bitcoin trading desk,adoption
+2018-10-15,Tether depegs to ~$0.85 causing Bitcoin to briefly spike to $7700 as traders rotate out,exchange
+2018-10-31,Bitcoin marks its 10th anniversary — Satoshi Nakamoto whitepaper published October 31 2008,protocol
+2018-11-14,Bitcoin Cash hash war — BCH splits into BCH and BSV,protocol
+2018-11-25,Bitcoin falls below $4000,market
+2018-12-15,Bitcoin bottoms at ~$3200 — bear market low,market
+2018-12-31,Bitcoin closes 2018 at ~$3700 — down ~80% for the year — marking the final bottom of the bear market,market
+2019-01-14,New Zealand exchange Cryptopia hacked for ~$16M — later enters liquidation,exchange
+2019-02-14,QuadrigaCX founder declared dead with $190M in customer funds inaccessible due to single-keyholder flaw,exchange
+2019-03-29,SEC rejects Bitwise Asset Management Bitcoin ETF — third such rejection in the application cycle,regulatory
+2019-04-01,Bitcoin surges past $5000 signaling end of crypto winter,market
+2019-05-07,Binance hot wallet breach: hackers steal 7000 BTC ($40M) via phishing and compromised API keys,exchange
+2019-06-06,Fidelity Digital Assets launches institutional Bitcoin custody service,adoption
+2019-06-18,Facebook announces Libra cryptocurrency project,adoption
+2019-06-26,Bitcoin rallies to $13000 on institutional interest,market
+2019-08-01,Bakkt announces custody and futures launch date,exchange
+2019-09-23,Bakkt physically-settled Bitcoin futures go live,exchange
+2019-10-09,IRS issues Revenue Ruling 2019-24 — first cryptocurrency tax guidance in five years covering hard forks,regulatory
+2019-10-25,Chinese President Xi Jinping endorses blockchain technology,regulatory
+2019-11-22,Bitcoin falls below $7000 in a sharp weekly decline from $8500,market
+2019-12-18,China's Supreme Court rules Bitcoin constitutes legal virtual property protected under Chinese law,regulatory
+2020-01-09,US drone strike kills Iranian General Soleimani; Bitcoin jumps ~7% on geopolitical safe-haven demand,macro
+2020-03-12,Bitcoin crashes 50% in one day on COVID-19 panic (Black Thursday),macro
+2020-05-11,Bitcoin third halving — block reward drops from 12.5 to 6.25 BTC,protocol
+2020-07-21,US OCC issues letter allowing national banks to provide cryptocurrency custody services to customers,regulatory
+2020-08-11,MicroStrategy buys $250M in Bitcoin as primary treasury reserve,adoption
+2020-09-14,KuCoin exchange hacked for $281M across multiple cryptocurrencies — largest exchange breach of 2020,exchange
+2020-10-08,Square buys $50M in Bitcoin for corporate treasury,adoption
+2020-10-21,PayPal announces support for buying and selling Bitcoin,adoption
+2020-11-12,Billionaire investor Stanley Druckenmiller publicly reveals Bitcoin position adding hedge fund credibility,adoption
+2020-11-30,Bitcoin surpasses 2017 all-time high of $20000,market
+2020-12-16,Bitcoin surpasses its December 2017 all-time high of ~$20000 for the first time in three years,market
+2020-12-31,PayPal completes rollout enabling all US users to buy sell and hold Bitcoin in the PayPal app,adoption
+2021-01-08,Bitcoin surges past $40000 for the first time,market
+2021-01-11,Bitcoin drops 20% from $40000 to $32000 in a single day amid profit-taking at January highs,market
+2021-01-29,Bitcoin surges past $34000 amid retail mania following the GameStop short squeeze,market
+2021-02-08,Tesla announces $1.5B Bitcoin purchase and plans to accept BTC payments,adoption
+2021-02-19,Bitcoin breaks $50000 milestone,market
+2021-03-13,Bitcoin reaches $60000,market
+2021-03-17,Morgan Stanley becomes first major US bank to offer wealthy clients access to Bitcoin investment funds,adoption
+2021-04-06,Turkey bans cryptocurrency payments for goods and services citing financial stability concerns,regulatory
+2021-04-14,Coinbase goes public on Nasdaq via direct listing at $86B valuation,exchange
+2021-05-12,Tesla suspends Bitcoin payments citing environmental concerns,adoption
+2021-05-19,China declares all cryptocurrency transactions illegal — market crashes 30%,regulatory
+2021-05-26,El Salvador President Bukele announces bill to make Bitcoin legal tender — world first for a sovereign nation,regulatory
+2021-06-09,El Salvador parliament passes Bitcoin Legal Tender Law,regulatory
+2021-06-21,China's Sichuan province orders shutdown of all Bitcoin mining completing the effective nationwide mining ban,regulatory
+2021-07-08,Bitcoin falls below $30000 for the first time since January 2021 amid China mining ban continuation,market
+2021-07-20,Bitcoin falls below $30000 amid China crackdown and Elon Musk tweets,market
+2021-08-23,Bitcoin surpasses $50000 for the first time since May 2021 confirming bull market resumption,market
+2021-09-07,El Salvador officially adopts Bitcoin as legal tender,adoption
+2021-09-24,China declares all cryptocurrency transactions illegal and bans financial institutions from crypto services,regulatory
+2021-10-19,ProShares Bitcoin Strategy ETF launches on NYSE — first US Bitcoin ETF,regulatory
+2021-11-10,Bitcoin reaches all-time high of ~$69000,market
+2021-11-14,Bitcoin Taproot soft fork activates at block 709632 enabling Schnorr signatures and improving script privacy,protocol
+2021-11-15,US President Biden signs $1.2T Infrastructure Bill with controversial crypto broker tax-reporting language,regulatory
+2021-12-04,Bitcoin crashes ~20% from ~$57000 to ~$46000 in 24 hours amid mass liquidations and Omicron fears,market
+2022-01-22,Bitcoin drops below $35000 as Fed signals rate hikes,macro
+2022-02-08,DOJ arrests couple and seizes $3.6B in Bitcoin linked to the 2016 Bitfinex hack — largest DOJ financial seizure,regulatory
+2022-02-16,Canada invokes Emergencies Act to freeze Bitcoin donations to trucker convoy protesters,regulatory
+2022-02-24,Ukraine government requests Bitcoin and crypto donations hours after Russian invasion; raises $50M+ in days,macro
+2022-03-02,Ukraine passes law legalizing cryptocurrency after raising $100M+ in digital asset war donations,regulatory
+2022-03-09,US President Biden signs executive order on digital assets,regulatory
+2022-04-27,Central African Republic adopts Bitcoin as legal tender — only the second country globally to do so,regulatory
+2022-05-09,Terra LUNA ecosystem collapse begins — UST de-peg triggers market crisis,exchange
+2022-05-12,Bitcoin crashes below $26000 as Terra contagion spreads,market
+2022-05-13,TerraUSD (UST) stablecoin collapses to near zero and LUNA loses 99.9% of value wiping $40B+ market cap,market
+2022-06-12,Celsius Network freezes all withdrawals citing extreme market conditions,exchange
+2022-06-13,Bitcoin falls below $23000 — below 2017 all-time high,market
+2022-06-18,Bitcoin falls below $20000 for the first time since December 2020 shattering the previous cycle ATH as support,market
+2022-06-27,British Virgin Islands court orders Three Arrows Capital into liquidation after ~$3B in leveraged losses,market
+2022-07-06,Voyager Digital files for Chapter 11 bankruptcy protection citing losses from $665M loan to Three Arrows Capital,exchange
+2022-07-13,Bitcoin drops below $20000 — revisits 2017 peak as support,market
+2022-09-15,Ethereum completes The Merge switching to proof-of-stake reinforcing Bitcoin's proof-of-work narrative,protocol
+2022-10-05,CFTC reaches $42.5M settlement with Tether and Bitfinex for misrepresenting USDT reserve backing,regulatory
+2022-11-02,CoinDesk publishes FTX-Alameda balance sheet revealing insolvency concerns,exchange
+2022-11-08,Binance signs LOI to acquire FTX then withdraws within 24 hours,exchange
+2022-11-11,FTX files for bankruptcy and Sam Bankman-Fried resigns as CEO,exchange
+2022-11-14,Genesis Global Capital halts customer withdrawals citing $175M stuck on FTX spreading contagion,exchange
+2022-11-28,BlockFi files for Chapter 11 bankruptcy citing $355M in FTX-exposed funds,exchange
+2022-12-21,FTX founder Sam Bankman-Fried extradited from Bahamas to US to face federal fraud charges,regulatory
+2023-01-12,Bitcoin rallies above $18000 for the first time since the FTX collapse signaling market recovery,market
+2023-01-21,Bitcoin Ordinals protocol launches on mainnet enabling NFT-like inscriptions on individual satoshis,protocol
+2023-02-09,Kraken pays $30M to settle SEC charges and shuts down its US staking service,regulatory
+2023-03-10,Silvergate Bank and Signature Bank collapse — crypto banking crisis,macro
+2023-03-17,Bitcoin surges to $27000+ as Silicon Valley Bank and Signature Bank failures trigger flight to BTC,macro
+2023-06-05,SEC files 13 charges against Binance and CEO Changpeng Zhao for operating unregistered securities exchange,regulatory
+2023-06-06,SEC sues Coinbase for operating as an unregistered securities exchange broker and clearing agency,regulatory
+2023-06-15,BlackRock files application for spot Bitcoin ETF with SEC,regulatory
+2023-06-29,Fidelity ARK and five other institutions file spot Bitcoin ETF applications,regulatory
+2023-07-13,US court rules Ripple XRP secondary market sales are not securities — landmark SEC v Ripple verdict,regulatory
+2023-08-17,Bitcoin flash-crashes from $29400 to $25000 on reports SpaceX wrote down and sold its Bitcoin holdings,market
+2023-08-29,Grayscale wins court ruling against SEC over Bitcoin ETF rejection,regulatory
+2023-09-11,PayPal launches PYUSD — its own USD-backed stablecoin — first stablecoin by a major US payments company,adoption
+2023-10-13,Bitcoin rallies to $27000+ as Hamas attack on Israel triggers geopolitical volatility,macro
+2023-10-16,False BlackRock ETF approval report causes BTC to spike instantly from $27900 to $30000,market
+2023-10-23,Bitcoin surges past $35000 on spot ETF approval optimism,market
+2023-11-02,Jury convicts FTX founder Sam Bankman-Fried on all 7 counts of fraud and conspiracy,regulatory
+2023-11-21,Binance agrees to pay $4.3B in fines to US DOJ; CEO Changpeng Zhao pleads guilty and resigns,regulatory
+2023-12-05,Bitcoin breaks $44000 — highest since April 2022,market
+2024-01-10,SEC approves 11 spot Bitcoin ETFs including BlackRock IBIT and Fidelity FBTC,regulatory
+2024-01-11,Spot Bitcoin ETFs begin trading — record $4.6B volume on first day,adoption
+2024-01-22,Spot Bitcoin ETFs cross $1.5B in combined daily trading volume in week two confirming institutional demand,market
+2024-02-28,Bitcoin breaks above $60000 for the first time since November 2021 driven by record spot ETF inflows,market
+2024-03-05,Bitcoin breaks $69000 — new all-time high ahead of halving,market
+2024-03-14,Bitcoin reaches new all-time high of $73750 — the peak of the pre-halving 2024 bull cycle,market
+2024-03-28,FTX founder Sam Bankman-Fried sentenced to 25 years in federal prison for wire fraud and conspiracy,regulatory
+2024-04-20,Bitcoin fourth halving — block reward drops from 6.25 to 3.125 BTC,protocol
+2024-04-30,Binance founder Changpeng Zhao sentenced to 4 months in federal prison in US DOJ crypto case,regulatory
+2024-05-20,Bitcoin surpasses $71000 as ETF inflows accelerate,market
+2024-05-23,SEC approves rule changes allowing spot Ethereum ETFs extending institutional crypto approval beyond Bitcoin,regulatory
+2024-05-31,EU MiCA regulation fully enters into force as the world's first comprehensive crypto-asset regulatory framework,regulatory
+2024-06-07,US House passes FIT21 crypto market structure bill with bipartisan support,regulatory
+2024-07-05,Mt Gox trustee begins distribution of ~142000 BTC to creditors closing a 10-year bankruptcy saga,exchange
+2024-07-13,Donald Trump delivers pro-Bitcoin speech at Bitcoin 2024 Nashville conference,regulatory
+2024-09-18,Federal Reserve cuts rates by 50 basis points for the first time since 2020; Bitcoin rallies ~5%,macro
+2024-10-14,Bitcoin surpasses $66000 on pre-election momentum reaching highest price since March 2024 ATH,market
+2024-10-29,MicroStrategy announces 21/21 Plan to raise $42B over 3 years exclusively to buy Bitcoin,adoption
+2024-11-05,Donald Trump elected US President on pro-crypto platform,regulatory
+2024-11-19,Options on BlackRock IBIT spot Bitcoin ETF begin trading on Nasdaq with $1.9B notional volume on debut,market
+2024-11-22,Bitcoin surpasses $99000 for the first time approaching the historic $100000 milestone,market
+2024-12-04,Bitcoin crosses $100000 for the first time in history,market
+2024-12-19,Federal Reserve hawkish signals only two 2025 rate cuts; Bitcoin drops ~10% in risk-off reaction,macro

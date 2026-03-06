@@ -1,0 +1,118 @@
+{
+  "method": "Percentile bootstrap + McNemar's test",
+  "n_bootstrap": 10000,
+  "bootstrap_seed": 42,
+  "alpha": 0.05,
+  "note": "Bootstrap CIs are percentile-method 95% intervals. McNemar's test uses normal approximation with continuity correction. All tests are two-sided.",
+  "bootstrap_ci": {
+    "no_memory": {
+      "accuracy": 0.4938,
+      "ci_lower": 0.4583,
+      "ci_upper": 0.5308
+    },
+    "regime": {
+      "accuracy": 0.4706,
+      "ci_lower": 0.435,
+      "ci_upper": 0.5075
+    },
+    "news": {
+      "accuracy": 0.4856,
+      "ci_lower": 0.4501,
+      "ci_upper": 0.5212
+    },
+    "similarity": {
+      "accuracy": 0.513,
+      "ci_lower": 0.4761,
+      "ci_upper": 0.5486
+    },
+    "relative": {
+      "accuracy": 0.4897,
+      "ci_lower": 0.4528,
+      "ci_upper": 0.5253
+    }
+  },
+  "mcnemar_pairwise": {
+    "no_memory_vs_regime": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 47,
+      "c_right_a_wrong_b": 64,
+      "statistic": 2.3063,
+      "p_value": 0.1288,
+      "significant": false
+    },
+    "no_memory_vs_news": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 10,
+      "c_right_a_wrong_b": 16,
+      "statistic": 0.9615,
+      "p_value": 0.3268,
+      "significant": false
+    },
+    "no_memory_vs_similarity": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 172,
+      "c_right_a_wrong_b": 158,
+      "statistic": 0.5121,
+      "p_value": 0.4742,
+      "significant": false
+    },
+    "no_memory_vs_relative": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 41,
+      "c_right_a_wrong_b": 44,
+      "statistic": 0.0471,
+      "p_value": 0.8283,
+      "significant": false
+    },
+    "regime_vs_news": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 66,
+      "c_right_a_wrong_b": 55,
+      "statistic": 0.8264,
+      "p_value": 0.3633,
+      "significant": false
+    },
+    "regime_vs_similarity": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 184,
+      "c_right_a_wrong_b": 153,
+      "statistic": 2.6706,
+      "p_value": 0.1022,
+      "significant": false
+    },
+    "regime_vs_relative": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 96,
+      "c_right_a_wrong_b": 82,
+      "statistic": 0.9494,
+      "p_value": 0.3299,
+      "significant": false
+    },
+    "news_vs_similarity": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 176,
+      "c_right_a_wrong_b": 156,
+      "statistic": 1.0873,
+      "p_value": 0.2971,
+      "significant": false
+    },
+    "news_vs_relative": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 38,
+      "c_right_a_wrong_b": 35,
+      "statistic": 0.0548,
+      "p_value": 0.8149,
+      "significant": false
+    },
+    "similarity_vs_relative": {
+      "n_shared": 731,
+      "b_wrong_a_right_b": 155,
+      "c_right_a_wrong_b": 172,
+      "statistic": 0.7829,
+      "p_value": 0.3763,
+      "significant": false
+    }
+  },
+  "any_significant": false,
+  "power_note": "With n\u2248731 predictions, the test has 80% power to detect accuracy differences \u22655.0%. Current observed differences (max ~1.9%) are below this threshold. Multi-seed runs recommended for publication."
+}

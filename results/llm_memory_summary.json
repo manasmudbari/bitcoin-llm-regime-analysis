@@ -1,0 +1,26 @@
+{
+  "regime": {
+    "accuracy": 0.4706,
+    "total_predictions": 731,
+    "valid_predictions": 731,
+    "output_file": "results/llm_regime_memory_predictions.csv"
+  },
+  "news": {
+    "accuracy": 0.4856,
+    "total_predictions": 731,
+    "valid_predictions": 731,
+    "output_file": "results/llm_news_memory_predictions.csv"
+  },
+  "similarity": {
+    "accuracy": 0.513,
+    "total_predictions": 731,
+    "valid_predictions": 731,
+    "output_file": "results/llm_similarity_memory_predictions.csv"
+  },
+  "relative": {
+    "accuracy": 0.4897,
+    "total_predictions": 731,
+    "valid_predictions": 731,
+    "output_file": "results/llm_relative_memory_predictions.csv"
+  }
+}

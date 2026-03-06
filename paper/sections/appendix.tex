@@ -1,0 +1,71 @@
+\section{Prompt Templates}
+\label{app:prompts}
+
+\subsection{Price Prediction Prompt (No Memory)}
+
+\begin{verbatim}
+You are a Bitcoin price analyst. Based on the data below, predict whether
+Bitcoin price will go UP or DOWN in the next 24 hours.
+
+Recent 7-day Bitcoin data:
+{price_data}
+
+Recent news (if any):
+{news_events}
+
+Provide your prediction in this exact format:
+PREDICTION: [UP/DOWN]
+CONFIDENCE: [0-100]
+REASONING: [Brief 2-3 sentence explanation]
+\end{verbatim}
+
+\subsection{Regime Detection Prompt}
+
+\begin{verbatim}
+You are analyzing Bitcoin market dynamics to detect regime changes.
+
+CURRENT CONTEXT:
+Current believed regime: {current_regime_name}
+Regime started: {regime_start_date}
+Days since regime start: {days_elapsed}
+
+RECENT 30-DAY PRICE BEHAVIOR:
+{price_summary}
+
+RECENT NEWS AND EVENTS:
+{recent_events}
+
+REGIME CHARACTERISTICS (Expected):
+{expected_characteristics}
+
+Provide your assessment in this exact format:
+REGIME_STATUS: [INTACT/TRANSITIONING/NEW_REGIME]
+CONFIDENCE: [0-100]
+DETECTED_REGIME: [name or N/A]
+TRANSITION_DATE: [YYYY-MM-DD or N/A]
+EVIDENCE:
+- [Point 1]
+- [Point 2]
+- [Point 3]
+NEW_CHARACTERISTICS: [description or N/A]
+\end{verbatim}
+
+\section{Regime Labels}
+\label{app:regimes}
+
+Full regime definitions are available in \texttt{data/bitcoin\_regimes.csv}
+in the code repository.
+
+\section{Reproducibility Checklist}
+\label{app:repro}
+
+\begin{itemize}
+  \item LLM: \texttt{gpt-4o-mini}, \texttt{temperature=0}
+  \item LSTM seeds: \{42, 7, 2025\}
+  \item LLM date-sampling seeds: \{42, 7, 2025\}
+  \item Similarity memory: \texttt{numpy.random.seed(42)}, $K=5$
+  \item Bootstrap: $n=10{,}000$ resamples, seed=42, percentile method
+  \item All raw LLM responses saved in prediction CSVs
+  \item Memory context logged verbatim per prediction
+  \item Code: \url{https://github.com/[author]/bitcoin-llm-regime-analysis}
+\end{itemize}

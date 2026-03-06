@@ -1,0 +1,9 @@
+start_date,end_date,regime_id,regime_name,description
+2017-01-01,2017-08-31,0,Pre-Mania Accumulation,Early 2017 steady climb from $1k to $4k; retail awareness building before ICO mania ignites
+2017-09-01,2018-01-31,1,Retail Mania 2017,FOMO-driven parabolic run to $20k fueled by ICO boom and retail speculation via social media
+2018-02-01,2019-03-31,2,Crypto Winter,Prolonged bear market with ~85% drawdown; exchange hacks regulatory crackdowns and capitulation
+2019-04-01,2020-02-29,3,Institutional Accumulation,Quiet recovery and accumulation; Bakkt launch Grayscale buying and derivatives infrastructure build-out
+2020-03-01,2021-04-30,4,COVID Liquidity Era,Macro-correlated rally driven by unprecedented monetary stimulus; institutional treasuries and PayPal adoption
+2021-05-01,2021-11-30,5,El Salvador and Mature Market,Nation-state adoption El Salvador legal tender Bitcoin futures ETF launch and new ATH of $69k
+2021-12-01,2022-11-30,6,Macro Bear Market,Fed tightening cycle triggers deleveraging; Luna collapse Celsius 3AC Voyager and FTX all fail
+2022-12-01,2026-02-12,7,ETF Anticipation and Approval,Recovery from FTX lows through BlackRock ETF filing approval record inflows and 2024 halving cycle

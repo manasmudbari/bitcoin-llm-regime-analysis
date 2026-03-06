@@ -1,0 +1,24 @@
+Time series models trained on historical data are brittle under concept drift —
+when underlying market dynamics shift, static models fail silently.
+We investigate whether large language models (LLMs) equipped with structured
+\emph{adaptive memory} can detect and adapt to such regime changes in financial
+time series.
+Using seven years of hourly Bitcoin OHLCV data (2017--2024) spanning six
+manually labeled market regimes, we benchmark four memory architectures —
+regime context injection, news-weighted memory, cosine similarity--based
+historical matching, and rolling self-feedback — against an LSTM baseline
+and a no-memory LLM.
+For 24-hour price direction prediction, all methods perform near chance
+(49--51\% accuracy), confirming that short-term Bitcoin price prediction
+remains an open challenge regardless of model architecture.
+However, for \emph{regime change detection} — our primary contribution —
+the LLM detects 3 of 6 ground-truth transitions (50\%) with a \textbf{0\%
+false positive rate} and generates interpretable evidence for each detection,
+a capability absent from all statistical baselines (CUSUM: 83\% detection but
+no explanations; BinSeg: 33\%; Bollinger Bands: 17\%).
+We release all code, data, prompts, and raw LLM responses to enable full
+reproducibility, and provide a benchmark dataset of labeled Bitcoin regimes
+for the community.
+Our results suggest that LLMs add value not through superior prediction
+accuracy, but through \emph{explainable drift attribution} — a qualitative
+advantage with practical implications for high-stakes decision-making systems.

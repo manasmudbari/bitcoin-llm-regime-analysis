@@ -1,0 +1,9 @@
+{
+  "detection_rate_at_transition": 0.5,
+  "false_positive_rate": 0.0,
+  "confirmation_rate": 0.4167,
+  "overall_accuracy": 0.4583,
+  "avg_detection_lag_days": null,
+  "n_detected_at_transition": 3,
+  "n_transitions_tested": 6
+}

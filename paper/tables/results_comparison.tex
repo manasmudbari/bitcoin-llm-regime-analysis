@@ -1,0 +1,18 @@
+\begin{table}[ht]
+\centering
+\caption{Price direction prediction accuracy (2023--2024 test set). Multi-seed mean $\pm$ std shown where available (seeds: 42, 7, 2025).}
+\label{tab:prediction_results}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Method} & \textbf{Accuracy} & \textbf{95\% CI} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Memory Type} & \textbf{Cost/pred} \\
+\midrule
+LSTM Baseline & 0.508 ±0.007 & [0.490, 0.525] & 0.547 & 0.418 & 0.474 & — & \$0.001 \\
+LLM (No Memory) & 0.501 ±0.012 & [0.472, 0.530] & 0.512 & 0.512 & 0.512 & None & \$0.001 \\
+LLM + Regime Memory & 0.471 & — & 0.492 & 0.633 & 0.554 & Regime context & \$0.001 \\
+LLM + News Memory & 0.486 & — & 0.504 & 0.488 & 0.496 & Weighted news & \$0.001 \\
+LLM + Similarity Memory & 0.513 & — & 0.530 & 0.533 & 0.532 & Cosine sim. matching & \$0.001 \\
+LLM + Relative Memory & 0.490 & — & 0.510 & 0.417 & 0.459 & Rolling feedback & \$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,83 @@
+{
+  "model": "LSTM Baseline (PyTorch)",
+  "test_period": "2023-01-01 to 2024-12-31",
+  "architecture": "LSTM(64)\u2192Drop(0.2)\u2192LSTM(32)\u2192Drop(0.2)\u2192Dense(16,relu)\u2192Dense(1,sigmoid)",
+  "hyperparameters": {
+    "lookback_hours": 168,
+    "horizon_hours": 24,
+    "batch_size": 64,
+    "epochs_run": 26,
+    "learning_rate": 0.001,
+    "early_stopping_patience": 10
+  },
+  "metrics": {
+    "accuracy": 0.5066,
+    "precision": 0.5473,
+    "recall": 0.4179,
+    "f1_score": 0.4739
+  },
+  "confusion_matrix": [
+    [
+      4989,
+      3224
+    ],
+    [
+      5430,
+      3898
+    ]
+  ],
+  "notes": "PyTorch implementation. Loss: BCEWithLogitsLoss (numerically stable). Training sequences shuffled. Gradient clipping max_norm=1.0. Cosine-annealing LR. Scaler fitted on training set only. Chronological split. evaluate_baseline.py ran full Task-6 analysis.",
+  "trading_simulation": {
+    "total_return": 0.5732,
+    "buy_hold_return": 4.7442,
+    "sharpe_ratio": 0.8907,
+    "buy_hold_sharpe": 2.0619,
+    "max_drawdown": -0.2516,
+    "buy_hold_drawdown": -0.3233,
+    "win_rate": 0.5121,
+    "pct_time_invested": 0.406
+  },
+  "temporal_performance": {
+    "by_month": {
+      "2023-01": 0.4597,
+      "2023-02": 0.5446,
+      "2023-03": 0.5659,
+      "2023-04": 0.5306,
+      "2023-05": 0.4933,
+      "2023-06": 0.6264,
+      "2023-07": 0.5666,
+      "2023-08": 0.4543,
+      "2023-09": 0.5417,
+      "2023-10": 0.4583,
+      "2023-11": 0.4222,
+      "2023-12": 0.4785,
+      "2024-01": 0.5336,
+      "2024-02": 0.4109,
+      "2024-03": 0.539,
+      "2024-04": 0.45,
+      "2024-05": 0.5121,
+      "2024-06": 0.4569,
+      "2024-07": 0.5081,
+      "2024-08": 0.5887,
+      "2024-09": 0.5764,
+      "2024-10": 0.4933,
+      "2024-11": 0.4111,
+      "2024-12": 0.5337
+    },
+    "by_regime": {
+      "Pre-Mania Accumulation": 0.8032,
+      "Retail Mania 2017": 0.8606,
+      "Crypto Winter": 0.7534,
+      "Institutional Accumulation": 0.7407,
+      "COVID Liquidity Era": 0.7368,
+      "El Salvador and Mature Market": 0.7424,
+      "Macro Bear Market": 0.5426,
+      "ETF Anticipation and Approval": 0.5054
+    },
+    "by_volatility": {
+      "Low": 0.4928,
+      "Medium": 0.514,
+      "High": 0.5152
+    }
+  }
+}

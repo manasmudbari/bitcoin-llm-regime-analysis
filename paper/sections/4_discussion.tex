@@ -1,0 +1,89 @@
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+\subsection{Key Findings}
+
+\paragraph{LLMs do not improve price prediction accuracy.}
+All models — LSTM and all LLM variants — achieve accuracy near the 50\% random
+baseline on 24-hour Bitcoin price prediction.
+This is consistent with the efficient market hypothesis for short time horizons
+and should not be interpreted as a failure of the LLM approach; rather, it
+establishes an honest baseline.
+The LSTM's marginally higher mean accuracy ($50.8\%$) likely reflects its
+implicit pattern-matching over long historical sequences rather than any
+structural advantage.
+
+\paragraph{Similarity memory is the most promising approach.}
+Among the four memory types, cosine similarity--based historical matching ($M3$)
+consistently achieves the highest accuracy in both single-run and multi-seed
+evaluations.
+This suggests that identifying analogous historical market conditions provides
+more actionable context than labeled regime names or news headlines alone.
+
+\paragraph{Regime detection is the primary value proposition.}
+The LLM's 0\% false positive rate on regime detection — combined with structured,
+auditable explanations — represents a qualitatively distinct capability from
+statistical methods.
+CUSUM achieves a higher detection rate (83\%) but is a black box: it signals
+\emph{that} a change occurred, not \emph{why} or \emph{what kind}.
+We argue that in practice, the LLM and CUSUM are complementary: CUSUM flags
+potential transitions at low cost, and the LLM provides contextualised
+interpretation.
+
+\paragraph{LLMs struggle with quiet regimes.}
+The complete failure on \emph{Institutional Accumulation} (0\%) reveals a
+systematic bias: the LLM reasons primarily from news events and price extremes.
+Gradual, low-news regime changes driven by slow structural shifts (e.g.,
+Grayscale OTC accumulation, derivatives market maturation) are outside its
+natural reasoning horizon.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item \textbf{Statistical power}: With $n = 731$ predictions, we cannot
+    detect accuracy differences below 5\% with 80\% power. All observed
+    differences ($< 2\%$) should be treated as directional, not conclusive.
+
+  \item \textbf{Single asset}: All experiments use Bitcoin only. Generalisation
+    to other assets (equities, commodities, FX) is untested.
+
+  \item \textbf{Regime labels are subjective}: Our eight regime labels reflect
+    one perspective on Bitcoin market history. Different labeling schemes would
+    yield different detection accuracy numbers.
+
+  \item \textbf{Model dependence}: All LLM experiments use \texttt{gpt-4o-mini}.
+    Results with larger models (GPT-4o, Claude Opus) or open-source alternatives
+    (Llama, Mistral) may differ.
+
+  \item \textbf{Cost at scale}: While individual prediction costs are low
+    (\$0.001 per call), production deployment at high frequency would require
+    cost-benefit analysis.
+\end{itemize}
+
+\subsection{Future Work}
+
+\begin{enumerate}
+  \item \textbf{Multi-asset evaluation}: Extend the benchmark to equities,
+    commodities, and FX to test generalisability.
+  \item \textbf{Combined detection pipeline}: Integrate CUSUM as a cheap
+    first-stage detector with LLM as an interpretability layer.
+  \item \textbf{Larger models}: Evaluate GPT-4o and open-source LLMs on the
+    same benchmark.
+  \item \textbf{Real-time deployment}: Implement streaming regime detection
+    and measure latency/cost at production scale.
+  \item \textbf{Fine-tuned models}: Investigate whether domain-specific
+    fine-tuning on financial corpora improves regime detection.
+\end{enumerate}
+
+\subsection{Conclusion}
+
+We presented an adaptive memory framework for LLM-based financial time series
+analysis and evaluated it on a seven-year Bitcoin dataset spanning six regime
+transitions.
+Our main finding is nuanced: LLMs do not outperform simple LSTM baselines on
+short-term price prediction, but they provide a qualitatively distinct and
+practically valuable capability — \emph{explainable regime detection with a
+zero false positive rate}.
+We release all code, data, prompts, and raw model outputs to enable full
+reproducibility and to serve as a benchmark for future work on concept drift
+in financial time series.

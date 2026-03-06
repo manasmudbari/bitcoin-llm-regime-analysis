@@ -1,0 +1,92 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Price Direction Prediction}
+\label{sec:pred_results}
+
+Table~\ref{tab:prediction_results} summarises prediction accuracy across all
+configurations on the 2023--2024 test set.
+Multi-seed mean $\pm$ std is reported where available.
+
+\input{tables/results_comparison}
+
+All methods perform near chance (49--51\%), confirming that short-term Bitcoin
+price prediction is an extremely difficult task regardless of model architecture.
+The LSTM achieves the highest mean accuracy ($50.8\% \pm 0.7\%$), followed
+by LLM with no memory ($50.1\% \pm 1.2\%$) and similarity memory ($51.3\%$,
+single run).
+The 95\% confidence intervals for all configurations overlap substantially,
+and McNemar's pairwise tests find no statistically significant differences at
+$\alpha = 0.05$.
+
+\paragraph{Statistical power.}
+With $n = 731$ daily predictions per run, the test achieves 80\% power to
+detect accuracy differences $\geq 5\%$.
+The observed differences ($< 2\%$) are below this threshold.
+We report results honestly as exploratory, with multi-seed estimates providing
+more reliable point estimates than single-run figures.
+
+\paragraph{Memory type comparison.}
+Among memory variants, similarity-based matching ($M3$) achieves the highest
+single-run accuracy (51.3\%) and mean accuracy across seeds ($49.9\% \pm 1.1\%$).
+Regime memory ($M1$) consistently underperforms the no-memory baseline
+($48.97\%$), suggesting that injecting regime labels may cause the model to
+over-anchor to historical patterns.
+Relative memory ($M4$) shows the widest per-seed variance ($\pm 0.76\%$),
+consistent with its sensitivity to the sequence of predictions encountered.
+
+\subsection{Regime Change Detection}
+\label{sec:detection_results}
+
+Table~\ref{tab:detection_results} compares LLM regime detection against
+three statistical baselines across 6 ground-truth transitions.
+
+\input{tables/regime_detection}
+
+\paragraph{LLM detection.}
+The LLM correctly identifies 3 of 6 transitions (50\%) at the transition date,
+with a \textbf{false positive rate of 0\%} — it never incorrectly flags a
+regime change 30 days before one occurs.
+The highest per-transition accuracy is achieved on \emph{COVID Liquidity Era}
+and \emph{Macro Bear Market} (75\% each), both characterised by dramatic,
+news-driven events that left clear fingerprints in the price and news data.
+The LLM completely missed the \emph{Institutional Accumulation} transition (0\%),
+a slow, news-quiet regime with no single identifiable trigger — a systematic
+weakness of news-driven reasoning.
+
+\paragraph{Statistical baselines.}
+CUSUM achieves the highest detection rate (83\%, 5/6 transitions) but produces
+no explanations and has no mechanism to characterise the new regime.
+BinSeg detects 2/6 (33\%) with an average lag of 24 days.
+Bollinger Band breaches detect 1/6 (17\%) with a 44-day average lag.
+
+\paragraph{Qualitative advantage.}
+The LLM's primary advantage is not detection rate but \emph{explanation quality}.
+For each detection, it generates structured evidence bullets attributing the
+regime change to specific causes (e.g., Fed tightening, exchange failures, ETF
+flows).
+Figure~\ref{fig:evidence} shows representative examples.
+This capability is absent from all statistical methods and has direct practical
+value for risk management and investment decision-making.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{regime_detection_plots/4_evidence_examples}
+  \caption{Representative LLM regime detection evidence. Each block shows the
+  LLM's structured reasoning for a detected transition.}
+  \label{fig:evidence}
+\end{figure}
+
+\subsection{Cost Analysis}
+\label{sec:cost}
+
+Using \texttt{gpt-4o-mini}, the total API cost for all LLM experiments is
+approximately \$4.40 USD:
+\begin{itemize}
+  \item Week 3 (no-memory, single run): \$0.18
+  \item Week 4 (4 memory variants, single run): \$0.92
+  \item Week 4 (multi-seed, 3 seeds × 5 configs): \$2.76 additional
+  \item Week 5 (regime detection, 24 calls): \$0.02
+\end{itemize}
+This makes the full experimental pipeline accessible to individual researchers
+without institutional compute budgets.

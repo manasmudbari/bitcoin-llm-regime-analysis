@@ -1,0 +1,117 @@
+{
+  "experiment": "LLM with Memory \u2014 Week 4",
+  "model": "gpt-4o-mini",
+  "test_period": "2023-01-01 to 2024-12-31",
+  "memory_types": [
+    "no_memory",
+    "regime",
+    "news",
+    "similarity",
+    "relative"
+  ],
+  "reproducibility": {
+    "temperature": 0,
+    "model_pinned": "gpt-4o-mini",
+    "numpy_seed": 42,
+    "sample_strategy": "1 prediction per day at midnight UTC",
+    "memory_contexts": "logged verbatim in each predictions CSV"
+  },
+  "metrics_by_variant": {
+    "no_memory": {
+      "accuracy": 0.4938,
+      "precision": 0.5119,
+      "recall": 0.5119,
+      "f1_score": 0.5119,
+      "avg_confidence": 74.4,
+      "n": 731
+    },
+    "regime": {
+      "accuracy": 0.4706,
+      "precision": 0.4918,
+      "recall": 0.6332,
+      "f1_score": 0.5536,
+      "avg_confidence": 73.4,
+      "n": 731
+    },
+    "news": {
+      "accuracy": 0.4856,
+      "precision": 0.5041,
+      "recall": 0.4881,
+      "f1_score": 0.496,
+      "avg_confidence": 74.4,
+      "n": 731
+    },
+    "similarity": {
+      "accuracy": 0.513,
+      "precision": 0.5302,
+      "recall": 0.533,
+      "f1_score": 0.5316,
+      "avg_confidence": 74.6,
+      "n": 731
+    },
+    "relative": {
+      "accuracy": 0.4897,
+      "precision": 0.5097,
+      "recall": 0.4169,
+      "f1_score": 0.4586,
+      "avg_confidence": 69.2,
+      "n": 731
+    }
+  },
+  "regime_accuracy": {
+    "no_memory": {
+      "ETF Anticipation and Approval": {
+        "accuracy": 0.4938,
+        "count": 731
+      }
+    },
+    "regime": {
+      "ETF Anticipation and Approval": {
+        "accuracy": 0.4706,
+        "count": 731
+      }
+    },
+    "news": {
+      "ETF Anticipation and Approval": {
+        "accuracy": 0.4856,
+        "count": 731
+      }
+    },
+    "similarity": {
+      "ETF Anticipation and Approval": {
+        "accuracy": 0.513,
+        "count": 731
+      }
+    },
+    "relative": {
+      "ETF Anticipation and Approval": {
+        "accuracy": 0.4897,
+        "count": 731
+      }
+    }
+  },
+  "comparison": {
+    "lstm_baseline_accuracy": 0.5066,
+    "no_memory_accuracy": 0.4938,
+    "best_memory_type": "similarity",
+    "improvement_vs_no_memory": {
+      "regime": -0.0232,
+      "news": -0.0082,
+      "similarity": 0.0192,
+      "relative": -0.0041
+    },
+    "improvement_vs_lstm": {
+      "no_memory": -0.0128,
+      "regime": -0.036,
+      "news": -0.021,
+      "similarity": 0.0064,
+      "relative": -0.0169
+    }
+  },
+  "cost": {
+    "model": "gpt-4o-mini",
+    "variants_run": 4,
+    "total_api_calls": 2924,
+    "estimated_cost_usd": 0.92
+  }
+}

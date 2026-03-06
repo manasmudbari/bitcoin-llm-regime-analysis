@@ -1,0 +1,119 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Dataset}
+\label{sec:dataset}
+
+We use hourly Bitcoin OHLCV (open, high, low, close, volume) data from
+2017-01-01 to 2024-12-31, comprising 79,920 hourly observations sourced via
+the \texttt{ccxt} library from Coinbase.
+We supplement price data with a hand-curated dataset of 50 major Bitcoin news
+events, categorised by type (regulatory, exchange, adoption, protocol, macro)
+and date.
+
+\paragraph{Train/validation/test split.}
+All splits are chronological to prevent data leakage:
+\begin{itemize}
+  \item \textbf{Training}: 2017-01-01 -- 2021-12-31 (43,749 hours)
+  \item \textbf{Validation}: 2022-01-01 -- 2022-12-31 (8,758 hours)
+  \item \textbf{Test}: 2023-01-01 -- 2024-12-31 (27,165 sequences)
+\end{itemize}
+
+\subsection{Regime Definitions}
+\label{sec:regimes}
+
+We manually label eight distinct market regimes based on documented market
+history, price structure, and participant composition.
+Table~\ref{tab:regimes} summarises the regimes.
+
+\begin{table}[ht]
+\centering
+\caption{Bitcoin market regimes used in this study.}
+\label{tab:regimes}
+\small
+\begin{tabular}{llp{7cm}}
+\toprule
+\textbf{Regime} & \textbf{Period} & \textbf{Characteristics} \\
+\midrule
+Pre-Mania Accumulation      & Jan 2017 -- Aug 2017  & Steady climb from \$1k--\$4k; retail awareness building \\
+Retail Mania 2017           & Sep 2017 -- Jan 2018  & Parabolic run to \$20k; ICO boom, social media FOMO \\
+Crypto Winter               & Feb 2018 -- Mar 2019  & $\sim$85\% drawdown; exchange hacks, regulatory FUD \\
+Institutional Accumulation  & Apr 2019 -- Feb 2020  & Quiet recovery; Bakkt, Grayscale OTC buying \\
+COVID Liquidity Era         & Mar 2020 -- Apr 2021  & Macro-correlated rally; institutional treasury adoption \\
+El Salvador / Mature Market & May 2021 -- Nov 2021  & Nation-state adoption; Bitcoin futures ETF; \$69k ATH \\
+Macro Bear Market           & Dec 2021 -- Nov 2022  & Fed tightening; Luna, Celsius, FTX failures \\
+ETF Anticipation            & Dec 2022 -- present   & FTX recovery; BlackRock ETF; 2024 halving \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Task Definitions}
+\label{sec:tasks}
+
+\paragraph{Task 1: 24-hour price direction prediction.}
+Binary classification: given the last 168 hours (7 days) of OHLCV data, predict
+whether the closing price will be higher or lower in 24 hours.
+Target: $y_t = \mathbf{1}[\text{close}_{t+24} > \text{close}_t]$.
+
+\paragraph{Task 2: Regime change detection.}
+Given 30 days of price data and recent news, determine whether the market has
+transitioned to a new regime.
+Output: \texttt{INTACT}, \texttt{TRANSITIONING}, or \texttt{NEW\_REGIME}.
+Tested against 6 ground-truth transition dates.
+
+\subsection{Baseline: LSTM}
+\label{sec:lstm}
+
+We implement a two-layer LSTM following the architecture:
+$\text{LSTM}(64) \to \text{Dropout}(0.2) \to \text{LSTM}(32) \to
+\text{Dropout}(0.2) \to \text{Dense}(16, \text{ReLU}) \to \text{Dense}(1,
+\sigma)$.
+Input features (10 total): close, open, high, low, volume, simple return,
+log return, 24h MA ratio, 72h MA ratio, volume change.
+Trained with BCEWithLogitsLoss, Adam optimiser ($\eta=10^{-3}$), cosine
+annealing LR, gradient clipping (max norm = 1.0), and early stopping
+(patience = 10).
+To quantify variance, we train three independent runs with seeds
+$\{42, 7, 2025\}$ and report mean $\pm$ std accuracy.
+
+\subsection{LLM Prediction Setup}
+\label{sec:llm_setup}
+
+All LLM experiments use \texttt{gpt-4o-mini} with \texttt{temperature=0}
+for determinism.
+We sample one prediction per day from the test period (731 predictions per run).
+To match the statistical treatment of the LSTM, we run each LLM configuration
+with three independent date-sampling seeds ($\{42, 7, 2025\}$), where each seed
+selects a random hour within each day.
+
+\subsection{Adaptive Memory Architectures}
+\label{sec:memory}
+
+We implement four memory types, each injecting a structured context block
+into the LLM prompt:
+
+\paragraph{Regime Memory (M1).}
+Injects the current labeled regime name, its documented characteristics,
+and the most analogous historical regime for comparison.
+Fully deterministic — no API calls required.
+
+\paragraph{News Memory (M2).}
+Extends the baseline 7-day news window with: (a) impact-weighted recent
+headlines (regulatory $>$ exchange $>$ adoption $>$ protocol $>$ market),
+and (b) high-impact events from the same calendar window in prior years
+(seasonal context).
+
+\paragraph{Similarity Memory (M3).}
+Computes a 7-dimensional feature vector for the current window:
+$\mathbf{v} = [r_{7d}, r_{24h}, \sigma_h, \Delta\text{vol}, \text{HL-range},
+\text{SMA-ratio}, \text{vol}_{24h}]$,
+and retrieves the top-$K$ ($K=5$) most similar historical windows via cosine
+similarity.
+The LLM is shown what actually happened 24 hours after each analogous window.
+
+\paragraph{Relative Memory (M4).}
+Maintains a rolling log of the last 20 predictions, injecting a structured
+performance summary: overall accuracy, direction-conditional accuracy,
+confidence calibration, and the last 7 predictions verbatim.
+This creates a self-correcting feedback loop — the LLM can observe and adapt to
+its own systematic biases.

@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering
+\caption{Regime change detection performance across 6 ground-truth transitions. LLM tested at transition date; statistical methods applied to full price series.}
+\label{tab:detection_results}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{Detection Rate} & \textbf{Detected/Total} & \textbf{False Pos. Rate} & \textbf{Avg Lag (days)} & \textbf{Explains?} \\
+\midrule
+LLM (gpt-4o-mini) & 50% & 3/6 & 0% & None & Yes \\
+BinSeg (volatility) & 33% & 2/6 & N/A & 24.0 & No \\
+CUSUM & 83% & 5/6 & N/A & 9.8 & No \\
+Bollinger Bands & 17% & 1/6 & N/A & 44.0 & No \\
+\bottomrule
+\end{tabular}
+\end{table}

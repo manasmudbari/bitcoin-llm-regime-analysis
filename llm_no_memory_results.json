@@ -1,0 +1,53 @@
+{
+  "model": "GPT-4o-mini (No Memory)",
+  "test_period": "2023-01-01 to 2024-12-31",
+  "num_predictions": 731,
+  "metrics": {
+    "accuracy": 0.4938,
+    "precision": 0.5119,
+    "recall": 0.5119,
+    "f1_score": 0.5119,
+    "avg_confidence": 74.4
+  },
+  "confusion_matrix": [
+    [
+      167,
+      185
+    ],
+    [
+      185,
+      194
+    ]
+  ],
+  "calibration": {
+    "60-70%": {
+      "count": 25,
+      "accuracy": 0.6
+    },
+    "70-80%": {
+      "count": 615,
+      "accuracy": 0.4992
+    },
+    "80-90%": {
+      "count": 91,
+      "accuracy": 0.4286
+    }
+  },
+  "by_regime": {
+    "ETF Anticipation and Approval": {
+      "count": 731,
+      "accuracy": 0.4938
+    }
+  },
+  "comparison_to_baseline": {
+    "baseline_accuracy": 0.5066,
+    "llm_accuracy": 0.4938,
+    "improvement": -0.0128,
+    "llm_better": false
+  },
+  "cost": {
+    "total_api_calls": 731,
+    "model": "gpt-4o-mini",
+    "estimated_cost_usd": 0.18
+  }
+}

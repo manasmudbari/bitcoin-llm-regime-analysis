@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.*
+*.key
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Intermediate training checkpoints (keep only final model)
+checkpoints/
+
+# Multi-seed raw prediction CSVs (large, regeneratable via llm_multiseed_runner.py)
+results/seed_42/
+results/seed_7/
+results/seed_2025/
+
+# Redundant plot
+results/multiseed_accuracy.png
+
+# Claude Code project memory (private)
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/main.pdf
