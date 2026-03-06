@@ -12,7 +12,7 @@
 
 Research code for the paper:
 > *"Adaptive Memory for LLM-Based Time Series Analysis: A Case Study on Bitcoin Regime Detection"*
-> [Author(s)] — arXiv preprint, 2025
+> Manas Mudbari & Chandan Bhagat — engrXiv preprint, 2025
 
 ---
 
@@ -123,11 +123,13 @@ See [REPRODUCE.md](REPRODUCE.md) for full step-by-step instructions.
 ## Citation
 
 ```bibtex
-@article{author2025adaptive,
+@article{mudbari2025adaptive,
   title={Adaptive Memory for LLM-Based Time Series Analysis:
          A Case Study on Bitcoin Regime Detection},
-  author={[Author(s)]},
-  journal={arXiv preprint arXiv:XXXX.XXXXX},
+  author={Mudbari, Manas and Bhagat, Chandan},
+  journal={engrXiv preprint},
+  doi={10.31224/XXXXX},
+  url={https://engrxiv.org/preprint/XXXXX},
   year={2025}
 }
 ```
